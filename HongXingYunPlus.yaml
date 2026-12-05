@@ -1,0 +1,169 @@
+# Clash Party / Mihomo：红杏云个人分流覆写
+# 基于 RabbitProPlus.yaml 迁移，2026-12-06。
+# 在 Clash Party 中将此 YAML 作为覆写，仅绑定红杏云订阅。
+# 原有 28 条启用规则及顺序全部保留；自定义规则优先于机场规则（包括机场拒绝规则）。
+# 原先注释的规则仍关闭；保留 X 规则集以及台湾、新加坡备用地区组。
+# 自定义规则集使用独立名称和缓存路径，重复覆盖同一业务也保留个人出口意图。
+# 地区组保持手动选择，自动按节点名称筛选；订阅更新后无需重填具体节点名。
+# 若机场改名导致某地区没有匹配节点，需调整该组 filter；不设置跨地区或直连兜底。
+# 不覆写机场 DNS、嗅探、节点鉴权、默认代理组和默认规则。
+# https://clashparty.org/docs/guide/override/yaml
+
+rule-providers:
+  HXYPlus-GitHub:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml
+    path: ./ruleset/hxyplus-GitHub.yaml
+    interval: 86400
+  HXYPlus-OneDrive:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OneDrive/OneDrive.yaml
+    path: ./ruleset/hxyplus-OneDrive.yaml
+    interval: 86400
+  HXYPlus-Bing:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Bing/Bing.yaml
+    path: ./ruleset/hxyplus-Bing.yaml
+    interval: 86400
+  HXYPlus-Copilot:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot.yaml
+    path: ./ruleset/hxyplus-Copilot.yaml
+    interval: 86400
+  HXYPlus-Anthropic:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Anthropic/Anthropic.yaml
+    path: ./ruleset/hxyplus-Anthropic.yaml
+    interval: 86400
+  HXYPlus-OpenAI:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml
+    path: ./ruleset/hxyplus-OpenAI.yaml
+    interval: 86400
+  HXYPlus-Gemini:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.yaml
+    path: ./ruleset/hxyplus-Gemini.yaml
+    interval: 86400
+  HXYPlus-X:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.yaml
+    path: ./ruleset/hxyplus-X.yaml
+    interval: 86400
+  HXYPlus-YouTube:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.yaml
+    path: ./ruleset/hxyplus-YouTube.yaml
+    interval: 86400
+  HXYPlus-YouTubeMusic:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTubeMusic/YouTubeMusic.yaml
+    path: ./ruleset/hxyplus-YouTubeMusic.yaml
+    interval: 86400
+
++rules:
+  - "DOMAIN-SUFFIX,nju.edu.cn,DIRECT"
+  - "DOMAIN-KEYWORD,cycani.org,🇭🇰HK"
+
+  # Microsoft service
+  - RULE-SET,HXYPlus-GitHub,🇭🇰HK
+  - RULE-SET,HXYPlus-OneDrive,🇭🇰HK
+  - RULE-SET,HXYPlus-Bing,🇺🇸US
+  - RULE-SET,HXYPlus-Copilot,🇺🇸US
+  # - DOMAIN-SUFFIX,sharepoint.com,🇭🇰HK
+  # - DOMAIN-SUFFIX,microsoft.com,🇭🇰HK
+
+  # AI
+  - RULE-SET,HXYPlus-Anthropic,🇯🇵JP
+  - RULE-SET,HXYPlus-OpenAI,🇺🇸US
+  - RULE-SET,HXYPlus-Gemini,🇺🇸US
+  - "DOMAIN-KEYWORD,openrouter,🇯🇵JP"
+  # - "DOMAIN-SUFFIX,gemini.google.com,🇺🇸US"
+  # - "DOMAIN-SUFFIX,claude.ai,🇯🇵JP"
+  # - "DOMAIN-SUFFIX,anthropic.com,🇯🇵JP"
+
+  # JP service
+  - "DOMAIN-SUFFIX,cystore.com,🇯🇵JP"
+  - "DOMAIN-SUFFIX,buyee.jp,🇯🇵JP"
+  - "DOMAIN-SUFFIX,dmm.com,🇯🇵JP"
+  - "DOMAIN-KEYWORD,cygames,🇯🇵JP"
+  - "DOMAIN-KEYWORD,umamusume,🇯🇵JP"
+
+  - "DOMAIN-SUFFIX,merpay.com,🇯🇵JP"
+  - "DOMAIN-KEYWORD,mercari,🇯🇵JP"
+  - "DOMAIN-SUFFIX,static.mercdn.net,🇯🇵JP"
+  - "DOMAIN-KEYWORD,eplus,🇯🇵JP"
+  - "DOMAIN-SUFFIX,pixiv.net,🇯🇵JP"
+  - "DOMAIN-SUFFIX,fanbox.cc,🇯🇵JP"
+  - "DOMAIN-SUFFIX,jp,🇯🇵JP"
+
+  - "DOMAIN-SUFFIX,bangumi.tv,🇯🇵JP"
+  
+  # X
+  # - RULE-SET,HXYPlus-X,🇯🇵JP
+  - "DOMAIN-SUFFIX,x.com,🇯🇵JP"
+  - "DOMAIN-SUFFIX,twitter.com,🇯🇵JP"
+  - "DOMAIN-SUFFIX,t.co,🇯🇵JP"
+  # - "DOMAIN-SUFFIX,twimg.com,🇯🇵JP"
+
+  # Youtube
+  - RULE-SET,HXYPlus-YouTube,🇯🇵JP
+  - RULE-SET,HXYPlus-YouTubeMusic,🇯🇵JP
+  # - DOMAIN-KEYWORD,youtube,🇯🇵JP
+  # - DOMAIN,youtubei.googleapis.com,🇯🇵JP
+  # - DOMAIN,yt3.ggpht.com,🇯🇵JP
+  # - DOMAIN-SUFFIX,googlevideo.com,🇯🇵JP
+  # - DOMAIN-SUFFIX,gvt2.com,🇯🇵JP
+  # - DOMAIN-SUFFIX,withyoutube.com,🇯🇵JP
+  # - DOMAIN-SUFFIX,youtu.be,🇯🇵JP
+  # - DOMAIN-SUFFIX,youtube-nocookie.com,🇯🇵JP
+  # - DOMAIN-SUFFIX,youtube.com,🇯🇵JP
+  # - DOMAIN-SUFFIX,youtubeeducation.com,🇯🇵JP
+  # - DOMAIN-SUFFIX,youtubegaming.com,🇯🇵JP
+  # - DOMAIN-SUFFIX,youtubekids.com,🇯🇵JP
+  # - DOMAIN-SUFFIX,yt.be,🇯🇵JP
+  # - DOMAIN-SUFFIX,ytimg.com,🇯🇵JP
+  # - DOMAIN,music.youtube.com,🇯🇵JP
+
+# 五个地区组独立显示，供上方规则引用；无需把它们添加到机场默认代理组。
++proxy-groups:
+  - name: 🇯🇵JP
+    type: select
+    include-all-proxies: true
+    filter: 日本|🇯🇵|(?i:Japan)
+  - name: 🇺🇸US
+    type: select
+    include-all-proxies: true
+    filter: 美国|美國|🇺🇸|(?i:United States)
+  - name: 🇭🇰HK
+    type: select
+    include-all-proxies: true
+    filter: 香港|🇭🇰|(?i:Hong[ -]?Kong)
+  - name: 🇨🇳TW
+    type: select
+    include-all-proxies: true
+    filter: 台湾|台灣|🇹🇼|(?i:Taiwan)
+  - name: 🇸🇬SG
+    type: select
+    include-all-proxies: true
+    filter: 新加坡|狮城|獅城|🇸🇬|(?i:Singapore)
