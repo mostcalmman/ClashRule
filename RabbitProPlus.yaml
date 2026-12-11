@@ -74,6 +74,7 @@ rule-providers:
 
 +rules:
   - "DOMAIN-SUFFIX,nju.edu.cn,DIRECT"
+  - "DOMAIN,server.le2mon.top,DIRECT"
   - "DOMAIN-KEYWORD,cycani.org,🇭🇰HK"
 
   # Microsoft service
@@ -111,11 +112,11 @@ rule-providers:
   - "DOMAIN-SUFFIX,bangumi.tv,🇯🇵JP"
   
   # X
-  # - RULE-SET,X,🇯🇵JP
+  - RULE-SET,X,🇯🇵JP
   - "DOMAIN-SUFFIX,x.com,🇯🇵JP"
   - "DOMAIN-SUFFIX,twitter.com,🇯🇵JP"
   - "DOMAIN-SUFFIX,t.co,🇯🇵JP"
-  # - "DOMAIN-SUFFIX,twimg.com,🇯🇵JP"
+  - "DOMAIN-SUFFIX,twimg.com,🇯🇵JP"
 
   # Youtube
   - RULE-SET,YouTube,🇯🇵JP
